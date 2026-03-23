@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redcliffe Local Guide | Markets, Coast, Eats and Community</title>
+  <meta name="description" content="A clean coastal homepage concept for Redcliffe featuring markets, local food, lagoon activities, Bee Gees Way and community businesses.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="https://unpkg.com/motion@latest/dist/motion.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            foam: "#f7fbff",
+            sky: "#86c5da",
+            ocean: "#4b90aa",
+            dune: "#e7d7bc",
+            sand: "#f6efe3",
+            ink: "#153344"
+          },
+          fontFamily: {
+            sans: ["Pretendard", "system-ui", "sans-serif"],
+            display: ["Outfit", "Pretendard", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            coastal: "0 30px 80px -34px rgba(75, 144, 170, 0.28)"
+          },
+          backgroundImage: {
+            "sea-mesh": "radial-gradient(circle at 20% 20%, rgba(134, 197, 218, 0.32), transparent 38%), radial-gradient(circle at 80% 10%, rgba(231, 215, 188, 0.48), transparent 28%), radial-gradient(circle at 70% 75%, rgba(75, 144, 170, 0.18), transparent 34%), linear-gradient(180deg, #f7fbff 0%, #eef8fb 48%, #f8f1e7 100%)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Outfit", system-ui, sans-serif;
+      background: #f7fbff;
+      color: #153344;
+    }
+    .glass-shell {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 40px -22px rgba(75, 144, 170, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .double-bezel {
+      padding: 0.375rem;
+      border-radius: 2rem;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 20px 60px -36px rgba(21, 51, 68, 0.32);
+    }
+    .double-bezel > .inner {
+      border-radius: calc(2rem - 0.375rem);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 251, 255, 0.94));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+    }
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(21, 51, 68, 0.35) 0.6px, transparent 0.8px),
+        radial-gradient(circle at 80% 30%, rgba(75, 144, 170, 0.28) 0.5px, transparent 0.8px),
+        radial-gradient(circle at 50% 80%, rgba(21, 51, 68, 0.22) 0.5px, transparent 0.7px);
+      background-size: 180px 180px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(2rem);
+      filter: blur(6px);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--index, 0) * 80ms);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+    .cta-physics,
+    .card-physics,
+    .nav-link {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cta-physics:hover,
+    .card-physics:hover { transform: translateY(-3px) scale(1.01); }
+    .cta-physics:active,
+    .card-physics:active { transform: scale(0.98); }
+    .float-slow { animation: floatSlow 7s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .marquee { animation: marquee 18s linear infinite; }
+    .map-dot { animation: pulseDot 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body class="bg-sea-mesh antialiased selection:bg-sky/30 selection:text-ink">
+  <div class="noise"></div>
+
+  <header class="sticky top-0 z-40 px-4 pt-4 sm:px-6 lg:px-8">
+    <div class="glass-shell mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 text-ink">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-ocean">
+          <iconify-icon icon="solar:map-point-wave-linear" class="text-2xl"></iconify-icon>
+        </span>
+        <span class="font-display text-lg font-semibold tracking-tight">Redcliffe Local Guide</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-ink/80 md:flex">
+        <a class="nav-link hover:-translate-y-0.5 hover:text-ocean" href="#home">HOME</a>
+        <a class="nav-link hover:-translate-y-0.5 hover:text-ocean" href="#whats-on">WHAT'S ON</a>
+        <a class="nav-link hover:-translate-y-0.5 hover:text-ocean" href="#eat-drink">EAT &amp; DRINK</a>
+        <a class="nav-link hover:-translate-y-0.5 hover:text-ocean" href="#relax">RELAX</a>
+        <a class="nav-link hover:-translate-y-0.5 hover:text-ocean" href="#community">LOCAL BIZ</a>
+      </nav>
+      <a href="#visit" class="cta-physics inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ocean focus:outline-none focus:ring-2 focus:ring-ocean/40">
+        Plan a day out
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
+          <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="home" class="relative overflow-hidden px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+      <div class="mx-auto grid min-h-[100dvh] max-w-7xl items-center gap-10 py-12 lg:grid-cols-[1.08fr_0.92fr] lg:py-16">
+        <div class="space-y-8">
+          <div class="reveal space-y-6" style="--index: 0;">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-ocean shadow-[0_16px_40px_-28px_rgba(75,144,170,0.55)]">
+              <iconify-icon icon="solar:sunrise-linear" class="text-base"></iconify-icon>
+              Clean and Coastal
+            </div>
+            <h1 class="max-w-3xl font-display text-5xl font-bold leading-tight tracking-tight text-ink md:text-6xl lg:text-[5rem]">
+              Where sea air, weekend energy and local stories meet.
+            </h1>
+            <p class="max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
+              Welcome to Redcliffe, where history lingers, the bay feels open, and practical local information makes every visit easier. Markets, cafes, lagoon time, Bee Gees Way and community makers all live here.
+            </p>
+          </div>
+
+          <div class="reveal flex flex-col gap-4 sm:flex-row" style="--index: 1;">
+            <a href="#whats-on" class="cta-physics inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ocean px-8 py-4 text-lg font-semibold text-white shadow-coastal focus:outline-none focus:ring-2 focus:ring-ocean/40">
+              See this weekend
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+              </span>
+            </a>
+            <a href="#community" class="cta-physics inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/80 bg-white/70 px-8 py-4 text-lg font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-ocean/30">
+              Explore local business
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink/5">
+                <iconify-icon icon="solar:buildings-2-linear" class="text-lg"></iconify-icon>
+              </span>
+            </a>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
+            <div class="double-bezel reveal" style="--index: 2;">
+              <div class="inner card-physics grid gap-6 p-6 md:grid-cols-[1fr_auto] md:p-7">
+                <div class="space-y-3">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Right now in Redcliffe</p>
+                  <div class="flex flex-wrap items-end gap-3">
+                    <strong class="font-display text-5xl font-semibold tracking-tight text-ink">24C</strong>
+                    <span class="rounded-full bg-sky/15 px-3 py-1 text-sm font-medium text-ocean">Clear bay breeze and easy walking weather</span>
+                  </div>
+                  <p class="text-base leading-relaxed text-ink/65">
+                    A simple snapshot widget can surface weather, tide and a quick suggestion for what to do next.
+                  </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-sm text-ink/70">
+                  <div class="rounded-3xl bg-foam px-4 py-4">
+                    <p class="font-semibold text-ink">High tide</p>
+                    <p class="mt-2 text-2xl font-semibold text-ocean">3:42 PM</p>
+                  </div>
+                  <div class="rounded-3xl bg-sand px-4 py-4">
+                    <p class="font-semibold text-ink">Low tide</p>
+                    <p class="mt-2 text-2xl font-semibold text-ocean">9:18 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="double-bezel reveal float-slow" style="--index: 3;">
+              <div class="inner card-physics space-y-4 p-6 md:p-7">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Quick links</p>
+                <div class="grid gap-3">
+                  <a href="#market" class="flex items-center justify-between rounded-3xl bg-foam px-4 py-4 text-sm font-semibold text-ink hover:bg-white">
+                    Sunday Markets
+                    <iconify-icon icon="solar:shop-2-linear" class="text-xl text-ocean"></iconify-icon>
+                  </a>
+                  <a href="#lagoon" class="flex items-center justify-between rounded-3xl bg-sand px-4 py-4 text-sm font-semibold text-ink hover:bg-white">
+                    Settlement Cove Lagoon
+                    <iconify-icon icon="solar:swimming-linear" class="text-xl text-ocean"></iconify-icon>
+                  </a>
+                  <a href="#beeges" class="flex items-center justify-between rounded-3xl bg-foam px-4 py-4 text-sm font-semibold text-ink hover:bg-white">
+                    Bee Gees Way
+                    <iconify-icon icon="solar:music-notes-linear" class="text-xl text-ocean"></iconify-icon>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -left-8 top-10 h-24 w-24 rounded-full bg-dune/60 blur-3xl"></div>
+          <div class="absolute -right-2 bottom-10 h-32 w-32 rounded-full bg-sky/25 blur-3xl"></div>
+          <div class="double-bezel reveal" style="--index: 4;">
+            <div class="inner overflow-hidden p-3">
+              <div class="relative min-h-[620px] rounded-[1.6rem] bg-[#d5ecf4]">
+                <img src="https://picsum.photos/seed/redcliffe-jetty-sunrise/1200/1500" alt="Wide bay view beside Redcliffe jetty at sunrise" class="h-full min-h-[620px] w-full rounded-[1.6rem] object-cover" decoding="async">
+                <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,251,255,0.02),rgba(21,51,68,0.18)_52%,rgba(21,51,68,0.65)_100%)]"></div>
+                <div class="absolute left-4 right-4 top-4 flex items-start justify-between gap-4">
+                  <div class="glass-shell rounded-[1.6rem] px-4 py-4 text-sm text-ink/80">
+                    <p class="font-semibold text-ink">Design direction</p>
+                    <p class="mt-2 max-w-[18rem] leading-relaxed">White foam, sky blue highlights and soft sand tones keep the city guide fresh, calm and practical.</p>
+                  </div>
+                  <div class="glass-shell rounded-full px-4 py-3 text-sm font-semibold text-ocean">Jetty hero image</div>
+                </div>
+                <div class="absolute bottom-4 left-4 right-4">
+                  <div class="glass-shell rounded-[1.8rem] p-5">
+                    <div class="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+                      <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-white/75">Suggested route</p>
+                        <p class="mt-2 text-2xl font-semibold leading-snug text-white md:text-3xl">Jetty walk, market brunch, lagoon reset, then Bee Gees Way after sunset.</p>
+                      </div>
+                      <div class="flex gap-2 text-xs font-medium text-white/80">
+                        <span class="rounded-full bg-white/15 px-3 py-2">Families</span>
+                        <span class="rounded-full bg-white/15 px-3 py-2">Weekend</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 py-8 sm:px-6 lg:px-8">
+      <div class="double-bezel mx-auto max-w-7xl reveal" style="--index: 0;">
+        <div class="inner overflow-hidden px-0 py-5">
+          <div class="marquee flex min-w-max items-center gap-10 whitespace-nowrap px-8 text-sm font-semibold uppercase tracking-[0.24em] text-ink/45">
+            <span>Weekly Sunday Markets</span>
+            <span>Lagoon Swim Spots</span>
+            <span>Bee Gees Way Lights</span>
+            <span>Beachfront Cafes</span>
+            <span>Creative Community</span>
+            <span>Family Friendly Bayside</span>
+            <span>Weekly Sunday Markets</span>
+            <span>Lagoon Swim Spots</span>
+            <span>Bee Gees Way Lights</span>
+            <span>Beachfront Cafes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-6 md:grid-cols-[0.95fr_1.05fr]">
+          <div class="reveal space-y-5" style="--index: 0;">
+            <div class="inline-flex items-center rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ocean">Quick overview</div>
+            <h2 class="max-w-xl font-display text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">A local guide should help people move, not make them read harder.</h2>
+            <p class="max-w-[60ch] text-lg leading-relaxed text-ink/70">The homepage is designed around timing, mood, family usefulness and nearby business discovery. Every section answers a practical question while still feeling coastal and premium.</p>
+          </div>
+          <div class="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
+            <div class="double-bezel reveal" style="--index: 1;">
+              <div class="inner card-physics h-full space-y-5 p-6 md:p-7">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Suggested day flow</p>
+                    <h3 class="mt-2 text-2xl font-semibold leading-snug text-ink">One bayside town, one easy sequence</h3>
+                  </div>
+                  <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sky/15 text-ocean">
+                    <iconify-icon icon="solar:compass-linear" class="text-2xl"></iconify-icon>
+                  </span>
+                </div>
+                <div class="space-y-4">
+                  <div class="rounded-[1.4rem] bg-foam px-5 py-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ocean">08:00 - 10:00</p>
+                    <p class="mt-2 text-lg font-semibold text-ink">Market breakfast and local browsing</p>
+                  </div>
+                  <div class="rounded-[1.4rem] bg-white px-5 py-4 shadow-[0_20px_40px_-34px_rgba(21,51,68,0.2)]">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ocean">11:00 - 15:00</p>
+                    <p class="mt-2 text-lg font-semibold text-ink">Lagoon time, shade, picnic spots and the foreshore walk</p>
+                  </div>
+                  <div class="rounded-[1.4rem] bg-sand px-5 py-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ocean">After 5:30 PM</p>
+                    <p class="mt-2 text-lg font-semibold text-ink">Dinner, sea air and Bee Gees Way after dark</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid gap-4">
+              <div class="double-bezel reveal" style="--index: 2;">
+                <div class="inner card-physics h-full p-6">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Families</p>
+                  <p class="mt-3 text-2xl font-semibold leading-snug text-ink">Shade, swim, mat space and BBQ cues</p>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/65">The design brings family-first details forward instead of hiding them inside long paragraphs.</p>
+                </div>
+              </div>
+              <div class="double-bezel reveal" style="--index: 3;">
+                <div class="inner card-physics h-full p-6">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Locals</p>
+                  <p class="mt-3 text-2xl font-semibold leading-snug text-ink">A place for makers, hosts and small business too</p>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/65">The homepage gives local studios, artists and service businesses a natural place inside the Redcliffe story.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-on" class="px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 lg:grid-cols-[0.88fr_1.12fr]">
+          <div class="reveal space-y-5" style="--index: 0;">
+            <div class="inline-flex items-center rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ocean">WHAT'S ON</div>
+            <h2 class="font-display text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">The section that gives people an immediate reason to visit now</h2>
+            <p class="max-w-[62ch] text-lg leading-relaxed text-ink/70">Redcliffe changes with weekends, whale season and event rhythm. The homepage should lead with urgency, timing and atmosphere.</p>
+            <div class="double-bezel">
+              <div class="inner p-6">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Content priorities</p>
+                <ul class="mt-4 space-y-3 text-base leading-relaxed text-ink/70">
+                  <li>Lead with Sunday market times, parking and mood.</li>
+                  <li>Surface seasonal moments like whale watching and waterside events.</li>
+                  <li>Link event energy to food, family movement and evening activity.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid auto-rows-[minmax(180px,auto)] gap-4 md:grid-cols-2">
+            <article id="market" class="double-bezel reveal md:col-span-2" style="--index: 1;">
+              <div class="inner card-physics grid h-full gap-6 overflow-hidden p-4 md:grid-cols-[1fr_0.92fr] md:p-5">
+                <div class="overflow-hidden rounded-[1.6rem]">
+                  <img src="https://picsum.photos/seed/redcliffe-sunday-market/1200/900" alt="Busy Sunday market at Redcliffe" class="h-full min-h-[280px] w-full object-cover" loading="lazy" decoding="async">
+                </div>
+                <div class="space-y-4 p-2 md:p-4">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Sunday Markets</p>
+                      <h3 class="mt-2 text-3xl font-semibold leading-snug text-ink">Every Sunday, 8 AM to 2 PM, and still the strongest visitor drawcard</h3>
+                    </div>
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-ocean">
+                      <iconify-icon icon="solar:shop-2-linear" class="text-2xl"></iconify-icon>
+                    </span>
+                  </div>
+                  <p class="text-base leading-relaxed text-ink/70">The page highlights operating hours, where to park, must-eat stalls and a simple seller pathway for local vendors wanting exposure.</p>
+                  <div class="flex flex-wrap gap-2 text-sm">
+                    <span class="rounded-full bg-foam px-3 py-2 font-medium text-ink">Parking tips</span>
+                    <span class="rounded-full bg-sand px-3 py-2 font-medium text-ink">Must-eat picks</span>
+                    <span class="rounded-full bg-foam px-3 py-2 font-medium text-ink">Seller signup</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="double-bezel reveal" style="--index: 2;">
+              <div class="inner card-physics h-full p-6">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Seasonal moments</p>
+                <h3 class="mt-3 text-2xl font-semibold leading-snug text-ink">Whale season and bay events deserve homepage weight</h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink/65">These are high-intent reasons to return, so they need flexible headline space and strong imagery.</p>
+              </div>
+            </article>
+
+            <article class="double-bezel reveal" style="--index: 3;">
+              <div class="inner card-physics h-full p-6">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">After dark</p>
+                <h3 class="mt-3 text-2xl font-semibold leading-snug text-ink">Bee Gees Way lights can extend the whole day</h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink/65">Evening atmosphere turns a day trip into dinner, walk and linger time.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="eat-drink" class="px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+          <div class="grid gap-4">
+            <article class="double-bezel reveal" style="--index: 0;">
+              <div class="inner card-physics grid gap-5 p-4 md:grid-cols-[0.95fr_1.05fr] md:p-5">
+                <img src="https://picsum.photos/seed/redcliffe-beach-cafe/960/760" alt="Brunch table near the bay" class="h-full min-h-[260px] w-full rounded-[1.5rem] object-cover" loading="lazy" decoding="async">
+                <div class="p-2 md:p-3">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Cafe pick</p>
+                  <h3 class="mt-2 text-3xl font-semibold leading-snug text-ink">Beachfront cafes need context, not just a name list</h3>
+                  <p class="mt-3 text-base leading-relaxed text-ink/70">Ocean view, pram access, long brunch energy and quiet seating cues help people choose faster.</p>
+                </div>
+              </div>
+            </article>
+            <div class="grid gap-4 md:grid-cols-[0.88fr_1.12fr]">
+              <article class="double-bezel reveal" style="--index: 1;">
+                <div class="inner card-physics h-full p-6">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Filters</p>
+                  <h3 class="mt-3 text-2xl font-semibold leading-snug text-ink">Cafe, restaurant and street food views belong on one clean filter layer</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/65">This keeps browsing useful for both quick visitors and locals looking for somewhere new.</p>
+                </div>
+              </article>
+              <article class="double-bezel reveal" style="--index: 2;">
+                <div class="inner card-physics h-full p-6">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Market food</p>
+                  <h3 class="mt-3 text-2xl font-semibold leading-snug text-ink">Street food should feel like the flower of the market</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/65">Feature image-led picks such as charcoal ribs, handmade doughnuts and fast coffee stops.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="reveal space-y-6" style="--index: 3;">
+            <div class="inline-flex items-center rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ocean">EAT &amp; DRINK</div>
+            <h2 class="font-display text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">Food feels stronger when it is part of the whole day plan</h2>
+            <p class="text-lg leading-relaxed text-ink/70">In Redcliffe, eating works best when it connects naturally to the foreshore, the market, the lagoon and the evening walk.</p>
+            <div class="double-bezel">
+              <div class="inner space-y-5 p-6">
+                <div class="flex flex-wrap gap-3 text-sm font-medium">
+                  <span class="rounded-full bg-ink px-4 py-2 text-white">Cafes</span>
+                  <span class="rounded-full bg-foam px-4 py-2 text-ink">Restaurants</span>
+                  <span class="rounded-full bg-sand px-4 py-2 text-ink">Brunch</span>
+                  <span class="rounded-full bg-foam px-4 py-2 text-ink">Street food</span>
+                </div>
+                <div class="space-y-4">
+                  <div class="flex items-start gap-4 rounded-[1.4rem] bg-foam px-4 py-4"><span class="mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ocean"><iconify-icon icon="solar:cup-hot-linear" class="text-xl"></iconify-icon></span><div><p class="font-semibold text-ink">Beachfront Cafe</p><p class="mt-1 text-sm leading-relaxed text-ink/65">Good for slow coffee after a jetty walk and before heading to the lagoon.</p></div></div>
+                  <div class="flex items-start gap-4 rounded-[1.4rem] bg-white px-4 py-4 shadow-[0_18px_36px_-30px_rgba(21,51,68,0.22)]"><span class="mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-sand text-ocean"><iconify-icon icon="solar:plate-linear" class="text-xl"></iconify-icon></span><div><p class="font-semibold text-ink">Family Dining</p><p class="mt-1 text-sm leading-relaxed text-ink/65">Best surfaced with wide seating, parking and child-friendly notes.</p></div></div>
+                  <div class="flex items-start gap-4 rounded-[1.4rem] bg-sand px-4 py-4"><span class="mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ocean"><iconify-icon icon="solar:hamburger-menu-linear" class="text-xl"></iconify-icon></span><div><p class="font-semibold text-ink">Market street food</p><p class="mt-1 text-sm leading-relaxed text-ink/65">Photo-led cards make the market feel lively before people even arrive.</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="relax" class="px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mx-auto max-w-3xl text-center" style="--index: 0;">
+          <div class="inline-flex items-center rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ocean">RELAX &amp; EXPLORE</div>
+          <h2 class="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">Useful activity guidance should feel effortless at a glance</h2>
+          <p class="mt-5 text-lg leading-relaxed text-ink/70">Show people where to swim, where to spread a mat, where public BBQs sit and when Bee Gees Way is best after dark.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <div class="grid gap-4">
+            <article id="lagoon" class="double-bezel reveal" style="--index: 1;">
+              <div class="inner card-physics grid gap-5 p-4 md:grid-cols-[1fr_0.9fr] md:p-5">
+                <div class="space-y-4 p-2 md:p-4">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Settlement Cove Lagoon</p>
+                  <h3 class="text-3xl font-semibold leading-snug text-ink">A free family anchor with practical value built in</h3>
+                  <p class="text-base leading-relaxed text-ink/70">Usage notes, shaded pockets, mat-friendly zones and nearby BBQ spots make this one of the strongest family pieces on the site.</p>
+                  <div class="flex flex-wrap gap-2 text-sm font-medium">
+                    <span class="rounded-full bg-foam px-3 py-2 text-ink">Free access</span>
+                    <span class="rounded-full bg-sand px-3 py-2 text-ink">Shade notes</span>
+                    <span class="rounded-full bg-foam px-3 py-2 text-ink">BBQ map</span>
+                  </div>
+                </div>
+                <img src="https://picsum.photos/seed/redcliffe-lagoon-family/960/760" alt="Families relaxing by the lagoon" class="h-full min-h-[260px] w-full rounded-[1.5rem] object-cover" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article id="beeges" class="double-bezel reveal" style="--index: 2;">
+              <div class="inner card-physics grid gap-5 p-4 md:grid-cols-[0.9fr_1fr] md:p-5">
+                <img src="https://picsum.photos/seed/redcliffe-bee-gees-way/960/760" alt="Bee Gees Way lit at night" class="order-2 h-full min-h-[260px] w-full rounded-[1.5rem] object-cover md:order-1" loading="lazy" decoding="async">
+                <div class="order-1 space-y-4 p-2 md:order-2 md:p-4">
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Bee Gees Way</p>
+                  <h3 class="text-3xl font-semibold leading-snug text-ink">History by day, atmosphere by night</h3>
+                  <p class="text-base leading-relaxed text-ink/70">This section can handle story, lights timing and the easiest way to turn a daytime visit into an evening stroll.</p>
+                  <div class="rounded-[1.4rem] bg-sand px-4 py-4 text-sm leading-relaxed text-ink/70">Add parking cues, nearby dinner options and walk duration so the night route feels easy to commit to.</div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="double-bezel reveal" style="--index: 3;">
+            <div class="inner card-physics h-full p-6 md:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Map highlight</p>
+                  <h3 class="mt-2 text-3xl font-semibold leading-snug text-ink">A map-led layer keeps the guide instantly practical</h3>
+                </div>
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-foam text-ocean"><iconify-icon icon="solar:map-linear" class="text-2xl"></iconify-icon></span>
+              </div>
+              <div class="relative mt-6 overflow-hidden rounded-[2rem] bg-[linear-gradient(180deg,#d8eef5_0%,#edf6f8_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.88)]">
+                <div class="absolute inset-0 opacity-50" style="background-image: linear-gradient(rgba(255,255,255,0.48) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.48) 1px, transparent 1px); background-size: 28px 28px;"></div>
+                <div class="relative h-[420px] rounded-[1.6rem] border border-white/80 bg-white/30">
+                  <div class="map-dot absolute left-[18%] top-[18%] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow-[0_16px_30px_-22px_rgba(21,51,68,0.35)]"><span class="h-2.5 w-2.5 rounded-full bg-ocean"></span>Sunday Market</div>
+                  <div class="map-dot absolute left-[56%] top-[24%] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow-[0_16px_30px_-22px_rgba(21,51,68,0.35)]"><span class="h-2.5 w-2.5 rounded-full bg-ocean"></span>Bee Gees Way</div>
+                  <div class="map-dot absolute left-[35%] top-[56%] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow-[0_16px_30px_-22px_rgba(21,51,68,0.35)]"><span class="h-2.5 w-2.5 rounded-full bg-ocean"></span>Lagoon</div>
+                  <div class="map-dot absolute left-[62%] top-[68%] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow-[0_16px_30px_-22px_rgba(21,51,68,0.35)]"><span class="h-2.5 w-2.5 rounded-full bg-ocean"></span>Jetty Walk</div>
+                </div>
+              </div>
+              <div class="mt-6 grid gap-3 text-sm text-ink/70">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Redcliffe+Markets+Redcliffe+QLD" target="_blank" rel="noreferrer" class="card-physics flex items-center justify-between rounded-[1.4rem] bg-foam px-4 py-4 hover:bg-white">Open Sunday Market in Google Maps<iconify-icon icon="solar:arrow-right-up-linear" class="text-xl text-ocean"></iconify-icon></a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Settlement+Cove+Lagoon+Redcliffe+QLD" target="_blank" rel="noreferrer" class="card-physics flex items-center justify-between rounded-[1.4rem] bg-white px-4 py-4 shadow-[0_18px_36px_-30px_rgba(21,51,68,0.2)] hover:bg-foam">Open Lagoon in Google Maps<iconify-icon icon="solar:arrow-right-up-linear" class="text-xl text-ocean"></iconify-icon></a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Bee+Gees+Way+Redcliffe+QLD" target="_blank" rel="noreferrer" class="card-physics flex items-center justify-between rounded-[1.4rem] bg-sand px-4 py-4 hover:bg-white">Open Bee Gees Way in Google Maps<iconify-icon icon="solar:arrow-right-up-linear" class="text-xl text-ocean"></iconify-icon></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community" class="px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="reveal space-y-6" style="--index: 0;">
+            <div class="inline-flex items-center rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ocean">LOCAL BIZ &amp; COMMUNITY</div>
+            <h2 class="font-display text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">A local directory works best when it feels like part of the destination story</h2>
+            <p class="text-lg leading-relaxed text-ink/70">Photography studios, event stylists, designers and artists can sit alongside noticeboards, job posts and community updates without breaking the travel flow.</p>
+            <div class="double-bezel">
+              <div class="inner p-6">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Community utilities</p>
+                <div class="mt-4 space-y-3">
+                  <div class="rounded-[1.4rem] bg-foam px-4 py-4"><p class="font-semibold text-ink">Noticeboard</p><p class="mt-1 text-sm leading-relaxed text-ink/65">Small updates, weekend notes and local announcements belong here.</p></div>
+                  <div class="rounded-[1.4rem] bg-white px-4 py-4 shadow-[0_18px_36px_-30px_rgba(21,51,68,0.2)]"><p class="font-semibold text-ink">Jobs board</p><p class="mt-1 text-sm leading-relaxed text-ink/65">A simple jobs layer makes the site useful to locals even outside visitor planning.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <article class="double-bezel reveal" style="--index: 1;"><div class="inner card-physics h-full p-6"><div class="flex items-center justify-between"><img src="https://i.pravatar.cc/150?u=haeon-studio" alt="Profile for local photographer" class="h-14 w-14 rounded-full object-cover" loading="lazy" decoding="async"><span class="rounded-full bg-foam px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-ocean">Photo Studio</span></div><h3 class="mt-5 text-2xl font-semibold leading-snug text-ink">Sea Glass Studio</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Family shoots, beach portraits and market brand photography with a local Redcliffe lens.</p><p class="mt-5 text-sm font-medium text-ocean">Family shoots · couples · small business content</p></div></article>
+            <article class="double-bezel reveal" style="--index: 2;"><div class="inner card-physics h-full p-6"><div class="flex items-center justify-between"><img src="https://i.pravatar.cc/150?u=sandline-design" alt="Profile for local designer" class="h-14 w-14 rounded-full object-cover" loading="lazy" decoding="async"><span class="rounded-full bg-sand px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-ocean">Graphic Design</span></div><h3 class="mt-5 text-2xl font-semibold leading-snug text-ink">Sandline Design</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Menus, posters, packaging and signage shaped for the bayside hospitality scene.</p><p class="mt-5 text-sm font-medium text-ocean">Branding · editorial design · signage</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 pb-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="double-bezel reveal" style="--index: 0;">
+          <div class="inner relative overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[linear-gradient(135deg,#153344_0%,#29586f_56%,#4b90aa_100%)] p-8 text-white md:p-12">
+            <div class="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_32%),radial-gradient(circle_at_70%_70%,rgba(231,215,188,0.26),transparent_34%)]"></div>
+            <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div class="max-w-3xl">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">Primary CTA</p>
+                <h2 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">Built to turn a concept brief into a homepage that already feels visit-ready</h2>
+                <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/78">Tourism, family use, community discovery and local business visibility sit inside one premium coastal experience.</p>
+              </div>
+              <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a href="#home" class="cta-physics inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white px-8 py-4 text-lg font-semibold text-ink">Back to top<span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink/5"><iconify-icon icon="solar:home-angle-linear" class="text-lg"></iconify-icon></span></a>
+                <a href="#market" class="cta-physics inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/25 bg-white/10 px-8 py-4 text-lg font-semibold text-white">Jump to market<span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"><iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="px-4 pb-10 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="double-bezel reveal" style="--index: 0;">
+        <div class="inner flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-8">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sky/15 text-ocean">
+                <iconify-icon icon="solar:map-point-wave-linear" class="text-2xl"></iconify-icon>
+              </span>
+              <p class="font-display text-xl font-semibold tracking-tight text-ink">Redcliffe Local Guide</p>
+            </div>
+            <p class="max-w-xl text-sm leading-relaxed text-ink/65">A premium concept homepage for visitors, families and community-minded locals exploring Redcliffe.</p>
+          </div>
+          <div class="grid gap-3 text-sm text-ink/65 sm:grid-cols-3">
+            <a href="#whats-on" class="nav-link hover:text-ocean">Whats on</a>
+            <a href="#eat-drink" class="nav-link hover:text-ocean">Eat and drink</a>
+            <a href="#community" class="nav-link hover:text-ocean">Local biz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+
+    document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+
+    if (window.motion) {
+      document.querySelectorAll(".cta-physics").forEach((target) => {
+        target.addEventListener("mouseenter", () => {
+          window.motion.animate(target, { y: [-1, -3], scale: [1, 1.015] }, { duration: 0.35, easing: [0.16, 1, 0.3, 1] });
+        });
+        target.addEventListener("mouseleave", () => {
+          window.motion.animate(target, { y: 0, scale: 1 }, { duration: 0.35, easing: [0.16, 1, 0.3, 1] });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
